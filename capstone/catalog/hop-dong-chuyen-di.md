@@ -2,10 +2,10 @@
 
 > Ví dụ hư cấu ở CaseCo. Hợp đồng giữa bên tạo dữ liệu và các bên dùng. Thay đổi hợp đồng là một quyết định: ghi vào `capstone/quyet-dinh/`.
 
-**Bên tạo (owner):** 
+**Bên tạo (owner):** Chủ sở hữu sản phẩm Vận hành chuyến đi
 **Custodian:** Data Engineering
-**Phiên bản:** 
-**Ngày hiệu lực:** 
+**Phiên bản:** 1.0
+**Ngày hiệu lực:** 09/12/2026
 
 ## Schema và ý nghĩa
 
@@ -19,25 +19,27 @@
 | trang_thai | văn bản | Có | hoan_thanh hoặc huy |
 | dat_luc | thời điểm | Có | Lúc khách đặt, giờ Việt Nam |
 | ket_thuc_luc | thời điểm | | Lúc tài xế bấm kết thúc chuyến |
-| gia_cuoc_vnd | số nguyên | | |
+| gia_cuoc_vnd | số nguyên | Có với chuyến hoàn thành | Giá cước cuối cùng tính bằng đồng Việt Nam, không âm |
 
 ## Chất lượng
 
 | Quy tắc | Ngưỡng | Đo bằng |
 | --- | --- | --- |
-| | | |
+| Đầy đủ mã chuyến | 100% bản ghi có `chuyen_id` duy nhất | Tỷ lệ không null và không trùng mỗi ngày |
+| Giá cước hợp lệ | 100% giá trị là số nguyên không âm; sai lệch 0 bản ghi | Kiểm tra schema và miền giá trị |
+| Trạng thái hợp lệ | 100% thuộc `hoan_thanh` hoặc `huy` | Báo cáo kiểm tra hằng ngày |
 
 ## Thay đổi
 
-**Báo trước (ngày):** 
-**Báo qua:** 
-**Ai duyệt thay đổi:** 
+**Báo trước (ngày):** 14
+**Báo qua:** email vận hành và ticket thay đổi dữ liệu
+**Ai duyệt thay đổi:** Chủ sở hữu sản phẩm Vận hành chuyến đi
 
 ## Bên dùng
 
 | Bên dùng | Dùng vào việc gì | Người nhận thông báo |
 | --- | --- | --- |
-| Khối Tài chính | | |
-| Khối Vận hành | | |
-| Marketing | | |
-| Nhóm Phân tích kinh doanh | | |
+| Khối Tài chính | Đối soát doanh thu theo kênh | Steward Tài chính dữ liệu |
+| Khối Vận hành | Theo dõi trạng thái và sản lượng chuyến | Steward Vận hành chuyến đi |
+| Marketing | Nhận phân bổ ngân sách theo kênh | Steward Marketing |
+| Nhóm Phân tích kinh doanh | Phân tích xu hướng và dashboard | Steward Báo cáo quản trị |
